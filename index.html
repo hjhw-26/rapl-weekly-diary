@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>라플위클리 다이어리 — 오늘의 사진과 기분, 그리고 콘텐츠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F5F3EE;
+  --bg-soft: #FAF8F3;
+  --surface: #FFFFFF;
+  --border: #E6E2D9;
+  --border-hover: #CECCBF;
+  --text: #181614;
+  --text-soft: #3E3B36;
+  --muted: #7A7670;
+  --hint: #B0ADA6;
+  --accent: #1A1A1A;
+  --pick-bg: #FFFBE6;
+  --pick-border: #EAC000;
+  --pick-badge-bg: #F5C800;
+  --pick-badge-text: #5A3C00;
+  --warm: #E8704A;
+  --cool: #4A7AFF;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 99px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { padding: 2rem 1.5rem 5rem; }
+
+.container { max-width: 820px; margin: 0 auto; }
+
+/* ── Top Nav ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-mark {
+  width: 32px; height: 32px;
+  background: var(--text);
+  color: #fff;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.brand-name {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 4px;
+  letter-spacing: 0.05em;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+.nav-tab {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  padding: 7px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 400;
+  transition: all 0.15s;
+  border: none;
+  background: transparent;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active {
+  background: var(--text);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* ── Header ── */
+.page-header { margin-bottom: 2.5rem; }
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.page-header h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.page-header p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ── Date Card ── */
+.date-card {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.date-num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.date-month {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  color: var(--text-soft);
+}
+.date-day {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: auto;
+  letter-spacing: 0.05em;
+}
+
+/* ── Section label ── */
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label .step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: 'Noto Serif KR', serif;
+}
+.section-hint { font-size: 11px; color: var(--hint); font-weight: 400; margin-left: 4px; }
+
+.section { margin-bottom: 2rem; }
+
+/* ── Photo upload ── */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.photo-slot {
+  aspect-ratio: 1 / 1;
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  overflow: hidden;
+  position: relative;
+}
+.photo-slot:hover { border-color: var(--border-hover); background: var(--bg-soft); }
+.photo-slot.has-image { border-style: solid; cursor: default; }
+.photo-slot img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.photo-slot .ph-icon { font-size: 22px; opacity: 0.4; }
+.photo-slot .ph-label { font-size: 11px; color: var(--hint); }
+.photo-remove {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 22px; height: 22px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border: none;
+}
+.photo-slot.has-image:hover .photo-remove { opacity: 1; }
+
+.photo-helper {
+  font-size: 11px;
+  color: var(--hint);
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Mood picker ── */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .mood-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.mood-item {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mood-item:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+.mood-item.selected {
+  border-color: var(--text);
+  background: var(--text);
+  color: #fff;
+}
+.mood-item.selected .mood-label { color: #fff; }
+.mood-emoji { font-size: 22px; }
+.mood-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+/* ── Activity tags (AI detected) ── */
+.ai-detect-bar {
+  background: linear-gradient(90deg, #FFFBE6 0%, #FAF8F3 100%);
+  border: 1px solid var(--pick-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--pick-badge-text);
+  line-height: 1.5;
+}
+.ai-detect-bar.show { display: flex; }
+.ai-detect-bar .ai-icon {
+  width: 22px; height: 22px;
+  background: var(--pick-badge-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.ai-detect-bar.loading .ai-icon { animation: pulse 1.2s infinite ease-in-out; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.tag:hover { border-color: var(--border-hover); }
+.tag.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+.tag.removable {
+  background: #FFFBE6;
+  border-color: var(--pick-border);
+  color: var(--pick-badge-text);
+}
+.tag .x {
+  font-size: 14px;
+  opacity: 0.5;
+  margin-left: 2px;
+}
+.tag.removable:hover .x { opacity: 1; }
+.tag-add {
+  font-size: 12px;
+  border: 1px dashed var(--border-hover);
+  background: transparent;
+  color: var(--muted);
+}
+.tag-add:hover { color: var(--text); border-color: var(--text); }
+
+.tag-input {
+  border: 1px solid var(--text);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-family: 'Noto Sans KR', sans-serif;
+  outline: none;
+  background: var(--surface);
+  width: 100px;
+}
+
+/* ── Diary textarea ── */
+.diary-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.diary-wrap:focus-within { border-color: var(--text); }
+.diary-header {
+  padding: 10px 16px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.diary-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: vertical;
+  padding: 16px 18px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+  background: var(--surface);
+  min-height: 130px;
+}
+.diary-textarea::placeholder { color: var(--hint); }
+
+/* ── CTA ── */
+.cta-row { display: flex; gap: 10px; margin-top: 1.5rem; }
+.cta-primary {
+  flex: 1;
+  background: var(--text);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.cta-primary:hover { opacity: 0.85; }
+.cta-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.cta-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 22px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.cta-secondary:hover { border-color: var(--text); }
+
+/* ── AI Comment ── */
+.ai-comment {
+  background: var(--pick-bg);
+  border: 1.5px solid var(--pick-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0 1.5rem;
+  display: none;
+  position: relative;
+}
+.ai-comment.show { display: block; animation: fadeUp 0.4s ease both; }
+.ai-comment::before {
+  content: '✦';
+  position: absolute;
+  top: -10px; left: 20px;
+  background: var(--pick-badge-bg);
+  color: var(--pick-badge-text);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ai-comment-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pick-badge-text);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+.ai-comment p {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* ── Recommendation cards ── */
+.rec-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+.rec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  animation: fadeUp 0.3s ease both;
+}
+.rec-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+.rec-curator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--text-soft);
+  margin-bottom: 10px;
+  align-self: flex-start;
+}
+.rec-curator::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--warm);
+}
+.rec-type {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.rec-title { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; color: var(--text); }
+.rec-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+.rec-reason { font-size: 12px; color: var(--text-soft); line-height: 1.65; flex: 1; margin-bottom: 14px; }
+.rec-footer {
+  border-top: 1px solid rgba(0,0,0,0.06);
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rec-platform { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+.rec-platform-dot { width: 6px; height: 6px; border-radius: 50%; }
+.rec-go {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  background: var(--surface);
+  transition: all 0.15s;
+}
+.rec-go:hover { background: var(--text); color: #fff; border-color: var(--text); }
+
+/* ── Calendar view ── */
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.cal-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.cal-nav {
+  display: flex;
+  gap: 6px;
+}
+.cal-btn {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text);
+  transition: all 0.15s;
+}
+.cal-btn:hover { border-color: var(--text); }
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.cal-weekday {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 6px 0;
+}
+.cal-weekday.sun { color: var(--warm); }
+.cal-weekday.sat { color: var(--cool); }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.cal-cell {
+  aspect-ratio: 1 / 1.05;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+.cal-cell:not(.empty):hover { border-color: var(--border-hover); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.cal-cell.today { border-color: var(--text); border-width: 1.5px; }
+.cal-cell.has-entry { background: var(--pick-bg); border-color: var(--pick-border); }
+.cal-num {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-soft);
+  z-index: 2;
+}
+.cal-num.sun { color: var(--warm); }
+.cal-num.sat { color: var(--cool); }
+.cal-thumb {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.85;
+  z-index: 1;
+}
+.cal-cell.has-photo .cal-num {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+.cal-mood {
+  margin-top: auto;
+  font-size: 18px;
+  z-index: 2;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+}
+
+/* ── Storage / archive header ── */
+.archive-summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.summary-num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+}
+.summary-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── Detail view ── */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  padding: 0;
+}
+.back-btn:hover { color: var(--text); }
+
+.detail-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.detail-photo {
+  aspect-ratio: 1 / 1;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.detail-mood-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.detail-diary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2rem;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+.detail-diary:empty::after {
+  content: '이 날은 일기를 남기지 않았어요.';
+  color: var(--hint);
+  font-style: italic;
+}
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}
+.empty-state .ic { font-size: 32px; margin-bottom: 12px; display: block; opacity: 0.5; }
+.empty-state h3 { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.empty-state p { font-size: 13px; line-height: 1.7; }
+
+/* ── Save toast ── */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 100;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Mockup notice ── */
+.notice {
+  margin-top: 2.5rem;
+  padding: 14px 18px;
+  background: #F0F4FF;
+  border-left: 3px solid #4A7AFF;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 12px;
+  color: #2A4ACC;
+  line-height: 1.7;
+}
+
+/* ── Fade ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.view { animation: fadeUp 0.3s ease both; }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ── Top bar ── -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div>
+        <div class="brand-name">라플위클리 다이어리 <span class="brand-sub">(가제)</span></div>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="today" onclick="switchView('today')">오늘</button>
+      <button class="nav-tab" data-view="calendar" onclick="switchView('calendar')">캘린더</button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- ── VIEW: 오늘 (Today) ── -->
+  <!-- ============================================ -->
+  <div id="view-today" class="view">
+
+    <div class="page-header">
+      <div class="eyebrow">TODAY · 오늘의 다이어리</div>
+      <h1>오늘의 사진과 기분을 남기면<br>딱 맞는 콘텐츠를 골라드려요.</h1>
+      <p>그날의 사진 2–3장, 기분, 그리고 짧은 일기.<br>AI가 오늘의 결을 읽고 영화 · 책 · 영상을 추천해요.</p>
+    </div>
+
+    <div class="date-card">
+      <span class="date-num" id="today-num">—</span>
+      <span class="date-month" id="today-month">—</span>
+      <span class="date-day" id="today-day">—</span>
+    </div>
+
+    <!-- 1. 사진 -->
+    <div class="section">
+      <div class="section-label">
+        <span class="step">1</span>오늘의 사진
+        <span class="section-hint">최대 3장 · 클릭해서 가져오기</span>
+      </div>
+      <div class="photo-grid" id="photo-grid">
+        <!-- 3 slots, rendered by JS -->
+      </div>
+      <div class="photo-helper">
+        ✦ 실제 서비스에서는 오늘 찍은 사진을 자동으로 불러옵니다 (피크민처럼).
+      </div>
+    </div>
+
+    <!-- AI 활동 분석 바 (사진 업로드 후) -->
+    <div class="ai-detect-bar" id="ai-detect-bar">
+      <div class="ai-icon">✦</div>
+      <div id="ai-detect-text">사진을 분석해서 활동을 추측하고 있어요…</div>
+    </div>
+
+    <!-- 2. 활동 태그 -->
+    <div class="section" id="activity-section" style="display:none;">
+      <div class="section-label">
+        <span class="step">2</span>오늘의 활동
+        <span class="section-hint">AI가 추측한 태그 · 직접 추가하거나 지울 수 있어요</span>
+      </div>
+      <div class="tag-wrap" id="activity-tags">
+        <!-- AI-detected + user-added tags -->
+        <button class="tag tag-add" id="tag-add-btn" onclick="showTagInput()">+ 태그 추가</button>
+      </div>
+    </div>
+
+    <!-- 3. 기분 -->
+    <div class="section">
+      <div class="section-label">
+        <span class="step">3</span>오늘의 기분
+        <span class="section-hint">하나를 골라주세요</span>
+      </div>
+      <div class="mood-grid" id="mood-grid">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+
+    <!-- 4. 일기 -->
+    <div class="section">
+      <div class="section-label">
+        <span class="step">4</span>오늘의 한 줄 (선택)
+        <span class="section-hint">짧게라도 좋아요</span>
+      </div>
+      <div class="diary-wrap">
+        <div class="diary-header">
+          📝 오늘의 일기
+        </div>
+        <textarea class="diary-textarea" id="diary-text" placeholder="오늘은 어떤 하루였나요? 떠오르는 단어 한두 개라도 좋아요."></textarea>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="cta-primary" id="recommend-btn" onclick="generateRecommendation()">
+        ✦ AI 추천 받기
+      </button>
+      <button class="cta-secondary" onclick="saveEntry()">저장</button>
+    </div>
+
+    <!-- AI 코멘트 -->
+    <div class="ai-comment" id="ai-comment">
+      <div class="ai-comment-label">3MC · AI CURATOR</div>
+      <p id="ai-comment-text"></p>
+    </div>
+
+    <!-- 추천 카드 -->
+    <div class="rec-cards" id="rec-cards"></div>
+
+    <div class="notice">
+      📋 <strong>목업 버전</strong> · 실제 서비스에서는 ① 그날 사진을 OS 사진첩에서 자동으로 가져오고 ② Vision 모델이 활동을 추측하며 ③ 큐레이터별 추천 풀(이동진/안현모 등)이 구글 시트로 관리됩니다. 저장된 기록은 캘린더 탭에서 확인할 수 있어요.
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- ── VIEW: 캘린더 (Calendar) ── -->
+  <!-- ============================================ -->
+  <div id="view-calendar" class="view hidden">
+
+    <div class="page-header">
+      <div class="eyebrow">ARCHIVE · 지나온 날들</div>
+      <h1>달력을 펼치면<br>그날의 사진과 추천이 다시 열려요.</h1>
+      <p>매일의 사진 한 컷과 기분이 한눈에 들어와요.<br>날짜를 누르면 그날 쓴 일기와 추천 콘텐츠를 다시 볼 수 있어요.</p>
+    </div>
+
+    <div class="archive-summary" id="archive-summary">
+      <!-- rendered by JS -->
+    </div>
+
+    <div class="cal-header">
+      <div class="cal-title" id="cal-title">—</div>
+      <div class="cal-nav">
+        <button class="cal-btn" onclick="changeMonth(-1)">‹</button>
+        <button class="cal-btn" onclick="goToToday()">오늘</button>
+        <button class="cal-btn" onclick="changeMonth(1)">›</button>
+      </div>
+    </div>
+
+    <div class="cal-weekdays">
+      <div class="cal-weekday sun">일</div>
+      <div class="cal-weekday">월</div>
+      <div class="cal-weekday">화</div>
+      <div class="cal-weekday">수</div>
+      <div class="cal-weekday">목</div>
+      <div class="cal-weekday">금</div>
+      <div class="cal-weekday sat">토</div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- ── VIEW: 상세 (Detail) ── -->
+  <!-- ============================================ -->
+  <div id="view-detail" class="view hidden">
+    <button class="back-btn" onclick="switchView('calendar')">‹ 캘린더로 돌아가기</button>
+
+    <div class="page-header">
+      <div class="eyebrow" id="detail-eyebrow">—</div>
+      <h1 id="detail-title">—</h1>
+    </div>
+
+    <div class="detail-photos" id="detail-photos"></div>
+
+    <div class="detail-meta" id="detail-meta"></div>
+
+    <div class="section-label" style="margin-top:1rem;">
+      <span class="step">📝</span>그날의 일기
+    </div>
+    <div class="detail-diary" id="detail-diary"></div>
+
+    <div class="section-label">
+      <span class="step">✦</span>그날의 추천
+    </div>
+    <div class="ai-comment show" id="detail-ai-comment" style="margin-top:0;">
+      <div class="ai-comment-label">3MC · AI CURATOR</div>
+      <p id="detail-ai-text"></p>
+    </div>
+    <div class="rec-cards" id="detail-recs"></div>
+  </div>
+
+</div>
+
+<!-- Save toast -->
+<div class="toast" id="toast">✓ 오늘의 다이어리가 저장됐어요</div>
+
+<!-- Hidden file input -->
+<input type="file" id="photo-input" accept="image/*" style="display:none;" />
+
+<script>
+/* ============================================================
+   라플위클리 다이어리 · Mockup Script
+   - 단일 HTML 파일에서 동작
+   - localStorage로 매일의 기록 영속화
+   - "AI 분석"은 활동 태그 추천 + 룰 기반 추천으로 시뮬레이션
+   ============================================================ */
+
+// ── 무드 정의 ──
+const MOODS = [
+  { id: 'happy',  emoji: '😊', label: '행복' },
+  { id: 'calm',   emoji: '😌', label: '평온' },
+  { id: 'excite', emoji: '✨', label: '설렘' },
+  { id: 'tired',  emoji: '😴', label: '피곤' },
+  { id: 'down',   emoji: '😔', label: '우울' },
+  { id: 'angry',  emoji: '😤', label: '짜증' },
+  { id: 'lonely', emoji: '🥺', label: '외로움' },
+  { id: 'numb',   emoji: '😶', label: '무기력' },
+];
+
+// ── 활동 태그 풀 (AI 추측 시뮬레이션용) ──
+const ACTIVITY_POOL = [
+  '카페', '산책', '독서', '운동', '요리', '여행', '낚시',
+  '집콕', '친구', '가족', '드라이브', '바다', '산', '도시',
+  '공부', '회사', '쇼핑', '음악', '영화관', '전시'
+];
+
+// ── 큐레이터 데이터 ──
+const CURATORS = {
+  leedonggin: { name: '이동진', role: '영화평론가', tag: '영화' },
+  ahnhyunmo:  { name: '안현모', role: '작가·방송인', tag: '책' },
+  kimyoungha: { name: '김영하', role: '소설가', tag: '책' },
+  jeongsaerang: { name: '정세랑', role: '소설가', tag: '책' },
+  kimhonbi:   { name: '김혼비', role: '에세이스트', tag: '책' },
+  jeongjaechan: { name: '정재찬', role: '문학평론가', tag: '시·문학' },
+  parkchanil: { name: '박찬일', role: '요리연구가', tag: '음식' },
+  hwangsunwoo: { name: '황선우', role: '작가', tag: '책' },
+  yuhuiyeol:  { name: '유희열', role: '음악가', tag: '음악' },
+  songgilyoung: { name: '송길영', role: '마인드 마이너', tag: '트렌드' },
+};
+
+// ── 콘텐츠 풀 (활동 + 무드 기반으로 매칭) ──
+// 각 콘텐츠는 activity / mood 태그를 가지고 있고, 매칭 점수로 정렬
+const CONTENT = [
+  // 영화 — 이동진
+  { type: '영화', title: '리바이어던', meta: '2014 · 안드레이 즈비아긴체프',
+    curator: 'leedonggin', activities: ['낚시', '바다'], moods: ['lonely','down'],
+    reason: '거대한 바다와 한 인간의 무력감. 낚시와 외로움의 결이 닮아있어요.',
+    platform: 'watcha', platformColor: '#FF0558', link: 'https://watcha.com/search?q=리바이어던' },
+  { type: '영화', title: '리틀 포레스트', meta: '2018 · 임순례 감독',
+    curator: 'leedonggin', activities: ['요리','산','자연','집콕'], moods: ['calm','tired'],
+    reason: '제철 재료로 한 끼를 차려내는 일이 어떻게 마음을 회복시키는지 보여줍니다.',
+    platform: 'netflix', platformColor: '#E50914', link: 'https://www.netflix.com/search?q=리틀포레스트' },
+  { type: '영화', title: '패터슨', meta: '2016 · 짐 자무시',
+    curator: 'leedonggin', activities: ['산책','집콕','독서'], moods: ['calm','lonely','numb'],
+    reason: '평범한 일주일의 반복 안에 깃든 시(詩) 같은 순간들. 조용한 하루에 어울려요.',
+    platform: 'wavve', platformColor: '#0057FF', link: 'https://wavve.com/search?keyword=패터슨' },
+  { type: '영화', title: '미드나잇 인 파리', meta: '2011 · 우디 앨런',
+    curator: 'leedonggin', activities: ['여행','산책','도시'], moods: ['excite','happy'],
+    reason: '거리를 걷는 일이 시간 여행이 되는 영화. 산책의 설렘을 그대로 옮긴 작품.',
+    platform: 'watcha', platformColor: '#FF0558', link: 'https://watcha.com/search?q=미드나잇인파리' },
+  { type: '영화', title: '드라이브 마이 카', meta: '2021 · 하마구치 류스케',
+    curator: 'leedonggin', activities: ['드라이브','독서'], moods: ['down','calm','lonely'],
+    reason: '운전석에서 천천히 흘러가는 대화. 가라앉은 날에 가만히 옆에 두고 싶은 영화.',
+    platform: 'watcha', platformColor: '#FF0558', link: 'https://watcha.com/search?q=드라이브마이카' },
+  { type: '영화', title: '비포 선라이즈', meta: '1995 · 리처드 링클레이터',
+    curator: 'leedonggin', activities: ['여행','산책','도시','친구'], moods: ['excite','happy'],
+    reason: '낯선 도시에서의 하룻밤. 새로운 만남이 주는 설렘을 가장 잘 그린 영화.',
+    platform: 'netflix', platformColor: '#E50914', link: 'https://www.netflix.com/search?q=비포선라이즈' },
+  { type: '영화', title: '카모메 식당', meta: '2006 · 오기가미 나오코',
+    curator: 'leedonggin', activities: ['요리','카페','집콕'], moods: ['calm','happy','lonely'],
+    reason: '핀란드의 작은 식당, 정성스러운 음식. 오늘 같은 날의 위로가 됩니다.',
+    platform: 'wavve', platformColor: '#0057FF', link: 'https://wavve.com/search?keyword=카모메식당' },
+
+  // 책 — 안현모 / 김영하 / 정세랑 / 김혼비 / 황선우
+  { type: '책', title: '잘했고 잘하고 있고 잘 될 것이다', meta: '안현모 · 다산북스',
+    curator: 'ahnhyunmo', activities: ['집콕','공부','회사'], moods: ['tired','down','numb'],
+    reason: '오늘 같이 지친 하루의 끝에서, 자기 자신에게 건네는 다정한 한마디가 필요할 때.',
+    platform: 'kyobo', platformColor: '#007A4D', link: 'https://product.kyobobook.co.kr/search?keyword=안현모' },
+  { type: '책', title: '여행의 이유', meta: '김영하 · 문학동네',
+    curator: 'kimyoungha', activities: ['여행','드라이브','바다','산'], moods: ['excite','calm','lonely'],
+    reason: '왜 우리는 떠나는가. 길 위의 마음을 가장 정확하게 적어놓은 책.',
+    platform: 'kyobo', platformColor: '#007A4D', link: 'https://product.kyobobook.co.kr/search?keyword=여행의이유' },
+  { type: '책', title: '보건교사 안은영', meta: '정세랑 · 민음사',
+    curator: 'jeongsaerang', activities: ['집콕','독서'], moods: ['lonely','down','calm'],
+    reason: '엉뚱하고 따뜻한 인물들이 만드는 작은 기적. 가라앉은 마음을 슬쩍 들어 올려요.',
+    platform: 'millie', platformColor: '#FF6B00', link: 'https://www.millie.co.kr/v3/search?keyword=보건교사+안은영' },
+  { type: '책', title: '아무튼, 술', meta: '김혼비 · 제철소',
+    curator: 'kimhonbi', activities: ['친구','집콕','카페'], moods: ['happy','calm','tired'],
+    reason: '잔을 부딪치는 시간에 관한 가장 다정한 에세이. 친구가 떠오르는 하루에 잘 어울려요.',
+    platform: 'kyobo', platformColor: '#007A4D', link: 'https://product.kyobobook.co.kr/search?keyword=아무튼+술' },
+  { type: '책', title: '여자 둘이 살고 있습니다', meta: '김하나·황선우 · 위즈덤하우스',
+    curator: 'hwangsunwoo', activities: ['집콕','가족','요리'], moods: ['calm','happy'],
+    reason: '함께 살아가는 일의 디테일. 평범한 하루를 다정하게 들여다보는 시선을 배워요.',
+    platform: 'millie', platformColor: '#FF6B00', link: 'https://www.millie.co.kr/v3/search?keyword=여자+둘이+살고+있습니다' },
+  { type: '책', title: '낚시: 강과 호수, 그 너머', meta: '폴 퀴넷 · 한겨레출판',
+    curator: 'kimyoungha', activities: ['낚시','바다','자연'], moods: ['calm','lonely','numb'],
+    reason: '낚시는 결국 기다림을 배우는 일. 강가에 앉아있던 오늘과 잘 어울리는 산문집.',
+    platform: 'kyobo', platformColor: '#007A4D', link: 'https://product.kyobobook.co.kr/search?keyword=낚시+에세이' },
+  { type: '책', title: '시를 잊은 그대에게', meta: '정재찬 · 휴머니스트',
+    curator: 'jeongjaechan', activities: ['산책','집콕','독서'], moods: ['lonely','down','calm','numb'],
+    reason: '바쁘게 살아온 어른들을 위한 시 강의. 천천히 한 페이지씩 읽어보세요.',
+    platform: 'kyobo', platformColor: '#007A4D', link: 'https://product.kyobobook.co.kr/search?keyword=시를+잊은+그대에게' },
+  { type: '책', title: '오늘도, 무사', meta: '요시타케 신스케 · 김영사',
+    curator: 'jeongsaerang', activities: ['회사','집콕','공부'], moods: ['tired','numb','angry'],
+    reason: '"오늘도 무사히"라는 말의 위로. 짜증나는 하루 끝에 슬며시 꺼내볼 책이에요.',
+    platform: 'millie', platformColor: '#FF6B00', link: 'https://www.millie.co.kr/v3/search?keyword=오늘도+무사' },
+
+  // 음식·요리 — 박찬일
+  { type: '책', title: '백년식당', meta: '박찬일 · 중앙북스',
+    curator: 'parkchanil', activities: ['요리','카페','여행'], moods: ['calm','happy'],
+    reason: '오랜 시간 한 자리를 지켜온 식당들의 이야기. 한 끼의 의미가 깊어집니다.',
+    platform: 'kyobo', platformColor: '#007A4D', link: 'https://product.kyobobook.co.kr/search?keyword=백년식당' },
+
+  // 음악 — 유희열
+  { type: '음악', title: '유희열의 가장 좋아하는 플레이리스트', meta: 'Spotify · 큐레이션',
+    curator: 'yuhuiyeol', activities: ['드라이브','산책','카페','집콕'], moods: ['calm','happy','lonely'],
+    reason: '비 오는 창가, 운전석, 늦은 밤의 카페에 어울리는 곡들을 모아둔 리스트.',
+    platform: 'youtube', platformColor: '#FF0000', link: 'https://www.youtube.com/results?search_query=유희열+플레이리스트' },
+
+  // 트렌드 — 송길영
+  { type: '영상', title: '시대예보 — 송길영', meta: '교보문고 · 강연 영상',
+    curator: 'songgilyoung', activities: ['회사','공부','독서'], moods: ['numb','tired'],
+    reason: '지친 직장인을 위한 트렌드 강의. "그래서 우리는 어떻게 살아야 할까"에 대한 단서.',
+    platform: 'youtube', platformColor: '#FF0000', link: 'https://www.youtube.com/results?search_query=송길영+시대예보' },
+
+  // 유튜브
+  { type: '영상', title: '하루 5분, 시 한 편', meta: 'EBS 라디오 클립',
+    curator: 'jeongjaechan', activities: ['산책','집콕'], moods: ['calm','lonely','down'],
+    reason: '딱 5분이면 충분해요. 자기 전 한 편씩 듣기 좋은 시 낭독 채널.',
+    platform: 'youtube', platformColor: '#FF0000', link: 'https://www.youtube.com/results?search_query=EBS+시낭독' },
+];
+
+const PLATFORM_LABEL = {
+  netflix: 'Netflix', watcha: 'Watcha', wavve: 'Wavve', tving: 'TVING',
+  youtube: 'YouTube', kyobo: '교보문고', millie: '밀리의서재', googlebook: 'Google Books'
+};
+
+/* ============================================================
+   State
+   ============================================================ */
+const STORAGE_KEY = 'lafle_diary_entries_v1';
+
+let currentEntry = {
+  date: todayKey(),
+  photos: [],            // base64 strings
+  activities: [],
+  mood: null,            // mood id
+  diary: '',
+  aiComment: '',
+  recommendations: [],   // up to 4 items
+};
+
+let calCursor = new Date();  // calendar view's current month
+let activePhotoSlotIndex = null;
+
+/* ============================================================
+   Utility
+   ============================================================ */
+function todayKey(d) {
+  const dt = d || new Date();
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const day = String(dt.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function parseKey(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+const DAYNAMES = ['일','월','화','수','목','금','토'];
+const MONTHNAMES_KO = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+const MONTHNAMES_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function loadAllEntries() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch (e) { return {}; }
+}
+function saveAllEntries(obj) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+}
+function getEntry(dateKey) {
+  return loadAllEntries()[dateKey] || null;
+}
+
+/* ============================================================
+   View Switching
+   ============================================================ */
+function switchView(view) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+  document.getElementById('view-today').classList.toggle('hidden', view !== 'today');
+  document.getElementById('view-calendar').classList.toggle('hidden', view !== 'calendar');
+  document.getElementById('view-detail').classList.toggle('hidden', view !== 'detail');
+  if (view === 'calendar') renderCalendar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   TODAY VIEW · init
+   ============================================================ */
+function initToday() {
+  const t = new Date();
+  document.getElementById('today-num').textContent = t.getDate();
+  document.getElementById('today-month').textContent = MONTHNAMES_EN[t.getMonth()];
+  document.getElementById('today-day').textContent = `${DAYNAMES[t.getDay()]}요일 · ${t.getFullYear()}`;
+  renderPhotoSlots();
+  renderMoodGrid();
+  renderActivityTags();
+
+  // 이미 오늘 저장된 엔트리 있으면 불러오기
+  const saved = getEntry(todayKey());
+  if (saved) {
+    currentEntry = JSON.parse(JSON.stringify(saved));
+    renderPhotoSlots();
+    renderActivityTags();
+    renderMoodGrid();
+    document.getElementById('diary-text').value = currentEntry.diary || '';
+    if (currentEntry.aiComment) {
+      document.getElementById('ai-comment').classList.add('show');
+      document.getElementById('ai-comment-text').textContent = currentEntry.aiComment;
+      renderRecCards(currentEntry.recommendations, document.getElementById('rec-cards'));
+    }
+    if (currentEntry.activities && currentEntry.activities.length) {
+      document.getElementById('activity-section').style.display = 'block';
+    }
+  }
+}
+
+/* ============================================================
+   Photo Upload
+   ============================================================ */
+function renderPhotoSlots() {
+  const grid = document.getElementById('photo-grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'photo-slot' + (currentEntry.photos[i] ? ' has-image' : '');
+    slot.onclick = () => openPhotoPicker(i);
+
+    if (currentEntry.photos[i]) {
+      const img = document.createElement('img');
+      img.src = currentEntry.photos[i];
+      slot.appendChild(img);
+      const rm = document.createElement('button');
+      rm.className = 'photo-remove';
+      rm.textContent = '×';
+      rm.onclick = (e) => { e.stopPropagation(); removePhoto(i); };
+      slot.appendChild(rm);
+    } else {
+      slot.innerHTML = '<div class="ph-icon">📷</div><div class="ph-label">사진 가져오기</div>';
+    }
+    grid.appendChild(slot);
+  }
+}
+
+function openPhotoPicker(idx) {
+  activePhotoSlotIndex = idx;
+  document.getElementById('photo-input').click();
+}
+
+document.getElementById('photo-input').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file || activePhotoSlotIndex === null) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    // 사진을 base64로 (목업이므로 OK; 실제 서비스는 파일 업로드)
+    currentEntry.photos[activePhotoSlotIndex] = ev.target.result;
+    renderPhotoSlots();
+    triggerAIActivityDetection();
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+});
+
+function removePhoto(idx) {
+  currentEntry.photos.splice(idx, 1);
+  // 빈 자리는 유지하지 않고 앞으로 당기기
+  renderPhotoSlots();
+}
+
+/* ============================================================
+   AI Activity Detection (mock)
+   사진 업로드 후 가짜 분석 → 활동 태그 자동 추천
+   ============================================================ */
+function triggerAIActivityDetection() {
+  const photosCount = currentEntry.photos.filter(Boolean).length;
+  if (photosCount === 0) {
+    document.getElementById('ai-detect-bar').classList.remove('show');
+    return;
+  }
+  // 처음 사진이 들어왔을 때만 자동 추측
+  if (currentEntry.activities.length > 0) return;
+
+  const bar = document.getElementById('ai-detect-bar');
+  bar.classList.add('show','loading');
+  document.getElementById('ai-detect-text').textContent = `사진 ${photosCount}장을 분석하고 있어요…`;
+
+  setTimeout(() => {
+    // 목업: 미리 정해둔 가능한 활동에서 2개 랜덤 픽 (실제는 Vision API)
+    const sampleActivities = ['카페','산책','집콕','요리','독서','친구','자연','드라이브','바다'];
+    const picked = [];
+    const pool = [...sampleActivities];
+    const n = Math.min(2, photosCount + 1);
+    for (let i = 0; i < n; i++) {
+      const idx = Math.floor(Math.random() * pool.length);
+      picked.push(pool.splice(idx, 1)[0]);
+    }
+    currentEntry.activities = picked;
+    bar.classList.remove('loading');
+    document.getElementById('ai-detect-text').innerHTML =
+      `사진에서 <strong>${picked.join(', ')}</strong> 같은 분위기가 보여요. 다른 키워드가 떠오르면 추가해주세요.`;
+    document.getElementById('activity-section').style.display = 'block';
+    renderActivityTags();
+  }, 900);
+}
+
+/* ============================================================
+   Activity Tags
+   ============================================================ */
+function renderActivityTags() {
+  const wrap = document.getElementById('activity-tags');
+  wrap.innerHTML = '';
+  currentEntry.activities.forEach((act, i) => {
+    const t = document.createElement('button');
+    t.className = 'tag removable';
+    t.innerHTML = `${act}<span class="x">×</span>`;
+    t.onclick = () => removeActivity(i);
+    wrap.appendChild(t);
+  });
+  // + 태그 추가 버튼 다시
+  const addBtn = document.createElement('button');
+  addBtn.className = 'tag tag-add';
+  addBtn.id = 'tag-add-btn';
+  addBtn.textContent = '+ 태그 추가';
+  addBtn.onclick = showTagInput;
+  wrap.appendChild(addBtn);
+}
+
+function removeActivity(idx) {
+  currentEntry.activities.splice(idx, 1);
+  renderActivityTags();
+}
+
+function showTagInput() {
+  const wrap = document.getElementById('activity-tags');
+  const addBtn = document.getElementById('tag-add-btn');
+  if (!addBtn) return;
+  const input = document.createElement('input');
+  input.className = 'tag-input';
+  input.placeholder = '예: 낚시';
+  input.autofocus = true;
+  const commit = () => {
+    const v = input.value.trim();
+    if (v && !currentEntry.activities.includes(v)) {
+      currentEntry.activities.push(v);
+    }
+    renderActivityTags();
+    // 활동 섹션 보이기
+    document.getElementById('activity-section').style.display = 'block';
+  };
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); commit(); }
+    else if (e.key === 'Escape') { renderActivityTags(); }
+  });
+  input.addEventListener('blur', commit);
+  wrap.replaceChild(input, addBtn);
+  input.focus();
+}
+
+/* ============================================================
+   Mood Picker
+   ============================================================ */
+function renderMoodGrid() {
+  const grid = document.getElementById('mood-grid');
+  grid.innerHTML = '';
+  MOODS.forEach(m => {
+    const item = document.createElement('div');
+    item.className = 'mood-item' + (currentEntry.mood === m.id ? ' selected' : '');
+    item.innerHTML = `<div class="mood-emoji">${m.emoji}</div><div class="mood-label">${m.label}</div>`;
+    item.onclick = () => {
+      currentEntry.mood = m.id;
+      renderMoodGrid();
+    };
+    grid.appendChild(item);
+  });
+}
+
+/* ============================================================
+   Recommendation Generator (rule-based)
+   ============================================================ */
+function generateRecommendation() {
+  currentEntry.diary = document.getElementById('diary-text').value;
+
+  if (!currentEntry.mood) {
+    showToast('오늘의 기분을 골라주세요 ✦');
+    return;
+  }
+
+  // 점수: 활동 매칭 +2, 무드 매칭 +1.5
+  const scored = CONTENT.map(c => {
+    let score = 0;
+    currentEntry.activities.forEach(a => {
+      if (c.activities && c.activities.some(ca => ca === a || a.includes(ca) || ca.includes(a))) score += 2;
+    });
+    if (c.moods && c.moods.includes(currentEntry.mood)) score += 1.5;
+    // 약간의 다양성: 동점 셔플
+    score += Math.random() * 0.1;
+    return { ...c, score };
+  });
+  scored.sort((a, b) => b.score - a.score);
+
+  // 타입 다양화: 영화/책/영상/음악이 골고루
+  const picked = [];
+  const usedTypes = {};
+  for (const item of scored) {
+    if (item.score <= 0.2) continue;
+    const used = usedTypes[item.type] || 0;
+    if (used >= 2) continue;
+    picked.push(item);
+    usedTypes[item.type] = used + 1;
+    if (picked.length >= 4) break;
+  }
+  // 결과가 없으면 fallback
+  if (picked.length === 0) {
+    picked.push(...scored.slice(0, 3));
+  }
+
+  // AI 코멘트 생성
+  const comment = generateAIComment(currentEntry.activities, currentEntry.mood);
+
+  currentEntry.aiComment = comment;
+  currentEntry.recommendations = picked;
+
+  document.getElementById('ai-comment').classList.add('show');
+  document.getElementById('ai-comment-text').textContent = comment;
+  renderRecCards(picked, document.getElementById('rec-cards'));
+
+  // 추천이 보이도록 스크롤
+  setTimeout(() => {
+    document.getElementById('ai-comment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+
+  // 자동 저장
+  saveEntry(true);
+}
+
+function generateAIComment(activities, mood) {
+  const moodObj = MOODS.find(m => m.id === mood);
+  const moodLabel = moodObj ? moodObj.label : '';
+  const moodEmoji = moodObj ? moodObj.emoji : '';
+
+  const positiveMoods = ['happy','calm','excite'];
+  const negativeMoods = ['down','angry','lonely','numb'];
+  const tiredMoods = ['tired'];
+
+  let opener = '';
+  if (activities.length > 0) {
+    const act = activities[0];
+    if (positiveMoods.includes(mood)) {
+      opener = `오늘은 ${activities.join(' · ')} 하셨네요. ${moodEmoji} 기분도 ${moodLabel}하고, 결이 잘 맞는 콘텐츠들로 골라봤어요.`;
+    } else if (negativeMoods.includes(mood)) {
+      opener = `${activities.join(' · ')} 하셨는데도 마음은 ${moodLabel}했네요 ${moodEmoji}. 가볍게 곁에 둘 만한 영화·책을 모아봤어요.`;
+    } else if (tiredMoods.includes(mood)) {
+      opener = `${activities.join(' · ')} 하느라 오늘 좀 ${moodLabel}하셨겠어요 ${moodEmoji}. 잠들기 전 살짝만 읽거나 보기 좋은 것들로 추렸어요.`;
+    } else {
+      opener = `오늘의 키워드는 ${activities.join(', ')} 그리고 ${moodLabel} ${moodEmoji}. 이 결에 어울리는 추천이에요.`;
+    }
+  } else {
+    if (positiveMoods.includes(mood)) {
+      opener = `오늘은 마음이 ${moodLabel}하네요 ${moodEmoji}. 그 결을 더 길게 이어줄 콘텐츠를 골라봤어요.`;
+    } else if (negativeMoods.includes(mood)) {
+      opener = `오늘 마음이 ${moodLabel}하시군요 ${moodEmoji}. 너무 무겁지 않게, 천천히 함께해볼 만한 것들이에요.`;
+    } else {
+      opener = `오늘의 기분은 ${moodLabel} ${moodEmoji}. 이런 날에 잘 어울리는 콘텐츠를 모아봤어요.`;
+    }
+  }
+  return opener;
+}
+
+function renderRecCards(items, target) {
+  target.innerHTML = '';
+  if (!items || !items.length) return;
+  items.forEach((item, i) => {
+    const curator = CURATORS[item.curator] || { name: '3MC 픽', role: '큐레이터' };
+    const card = document.createElement('div');
+    card.className = 'rec-card';
+    card.style.animationDelay = `${i * 0.06}s`;
+    card.innerHTML = `
+      <div class="rec-curator">${curator.name}의 추천</div>
+      <div class="rec-type">${item.type}</div>
+      <div class="rec-title">${item.title}</div>
+      <div class="rec-meta">${item.meta}</div>
+      <div class="rec-reason">${item.reason}</div>
+      <div class="rec-footer">
+        <div class="rec-platform">
+          <div class="rec-platform-dot" style="background:${item.platformColor}"></div>
+          ${PLATFORM_LABEL[item.platform] || item.platform}
+        </div>
+        <a href="${item.link}" target="_blank" class="rec-go">보러가기 →</a>
+      </div>
+    `;
+    target.appendChild(card);
+  });
+}
+
+/* ============================================================
+   Save / Load
+   ============================================================ */
+function saveEntry(silent) {
+  currentEntry.diary = document.getElementById('diary-text').value;
+  if (!currentEntry.mood && !currentEntry.diary && currentEntry.photos.length === 0 && currentEntry.activities.length === 0) {
+    if (!silent) showToast('아직 저장할 내용이 없어요');
+    return;
+  }
+  const all = loadAllEntries();
+  all[currentEntry.date] = JSON.parse(JSON.stringify(currentEntry));
+  saveAllEntries(all);
+  if (!silent) showToast('✓ 오늘의 다이어리가 저장됐어요');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ============================================================
+   Calendar View
+   ============================================================ */
+function renderCalendar() {
+  const all = loadAllEntries();
+  const year = calCursor.getFullYear();
+  const month = calCursor.getMonth();
+
+  document.getElementById('cal-title').textContent = `${year}. ${MONTHNAMES_KO[month]}`;
+
+  // 요약
+  const entries = Object.values(all);
+  const monthEntries = entries.filter(e => {
+    const d = parseKey(e.date);
+    return d.getFullYear() === year && d.getMonth() === month;
+  });
+  const totalDays = entries.length;
+  const totalRecs = entries.reduce((s, e) => s + (e.recommendations ? e.recommendations.length : 0), 0);
+  document.getElementById('archive-summary').innerHTML = `
+    <div class="summary-item"><span class="summary-num">${totalDays}</span><span class="summary-label">기록한 날</span></div>
+    <div class="summary-item"><span class="summary-num">${monthEntries.length}</span><span class="summary-label">이번 달 기록</span></div>
+    <div class="summary-item"><span class="summary-num">${totalRecs}</span><span class="summary-label">받은 추천</span></div>
+  `;
+
+  // 그리드
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayK = todayKey();
+
+  for (let i = 0; i < firstDay; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell empty';
+    grid.appendChild(cell);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateObj = new Date(year, month, d);
+    const key = todayKey(dateObj);
+    const entry = all[key];
+    const dayOfWeek = dateObj.getDay();
+
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell';
+    if (key === todayK) cell.classList.add('today');
+    if (entry) cell.classList.add('has-entry');
+
+    const hasPhoto = entry && entry.photos && entry.photos[0];
+    if (hasPhoto) {
+      cell.classList.add('has-photo');
+      const thumb = document.createElement('div');
+      thumb.className = 'cal-thumb';
+      thumb.style.backgroundImage = `url('${entry.photos[0]}')`;
+      cell.appendChild(thumb);
+    }
+
+    const num = document.createElement('div');
+    num.className = 'cal-num' + (dayOfWeek === 0 ? ' sun' : dayOfWeek === 6 ? ' sat' : '');
+    num.textContent = d;
+    cell.appendChild(num);
+
+    if (entry && entry.mood) {
+      const moodObj = MOODS.find(m => m.id === entry.mood);
+      const mood = document.createElement('div');
+      mood.className = 'cal-mood';
+      mood.textContent = moodObj ? moodObj.emoji : '·';
+      cell.appendChild(mood);
+    }
+
+    if (entry) {
+      cell.onclick = () => openDetail(key);
+    } else if (key === todayK) {
+      cell.onclick = () => switchView('today');
+    } else {
+      cell.style.opacity = '0.55';
+      cell.onclick = () => showToast('이 날은 아직 기록이 없어요');
+    }
+
+    grid.appendChild(cell);
+  }
+}
+
+function changeMonth(delta) {
+  calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1);
+  renderCalendar();
+}
+function goToToday() {
+  calCursor = new Date();
+  renderCalendar();
+}
+
+/* ============================================================
+   Detail View
+   ============================================================ */
+function openDetail(dateKey) {
+  const entry = getEntry(dateKey);
+  if (!entry) return;
+  const d = parseKey(dateKey);
+
+  document.getElementById('detail-eyebrow').textContent =
+    `${d.getFullYear()} · ${MONTHNAMES_EN[d.getMonth()]} ${d.getDate()}`;
+  document.getElementById('detail-title').textContent =
+    `${MONTHNAMES_KO[d.getMonth()]} ${d.getDate()}일 ${DAYNAMES[d.getDay()]}요일의 기록`;
+
+  // 사진
+  const photoEl = document.getElementById('detail-photos');
+  photoEl.innerHTML = '';
+  (entry.photos || []).forEach(src => {
+    if (!src) return;
+    const p = document.createElement('div');
+    p.className = 'detail-photo';
+    p.style.backgroundImage = `url('${src}')`;
+    photoEl.appendChild(p);
+  });
+
+  // 메타 (무드 + 활동)
+  const metaEl = document.getElementById('detail-meta');
+  metaEl.innerHTML = '';
+  if (entry.mood) {
+    const moodObj = MOODS.find(m => m.id === entry.mood);
+    const chip = document.createElement('span');
+    chip.className = 'detail-mood-chip';
+    chip.innerHTML = `<span style="font-size:16px;">${moodObj.emoji}</span> ${moodObj.label}`;
+    metaEl.appendChild(chip);
+  }
+  (entry.activities || []).forEach(a => {
+    const t = document.createElement('span');
+    t.className = 'tag';
+    t.style.cursor = 'default';
+    t.textContent = a;
+    metaEl.appendChild(t);
+  });
+
+  // 일기
+  document.getElementById('detail-diary').textContent = entry.diary || '';
+
+  // AI 코멘트 + 추천
+  document.getElementById('detail-ai-text').textContent = entry.aiComment || '이 날은 추천을 받지 않았어요.';
+  renderRecCards(entry.recommendations || [], document.getElementById('detail-recs'));
+
+  switchView('detail');
+}
+
+/* ============================================================
+   Boot
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  initToday();
+});
+</script>
+</body>
+</html>
